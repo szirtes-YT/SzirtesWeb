@@ -85,6 +85,11 @@
     .video-category { flex: 0 0 auto; margin-top: 3px; color: var(--cyan); font-size: 9px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
     .video-sub { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
     .hidden { display: none; }
+    .load-more { width: 100%; display: flex; align-items: center; gap: 18px; margin-top: 28px; padding: 8px 0; border: 0; background: transparent; color: var(--cyan); cursor: pointer; }
+    .load-more::before, .load-more::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+    .load-more-arrow { font-size: 30px; line-height: 1; transition: transform .2s; }
+    .load-more:hover .load-more-arrow { transform: translateY(3px); }
+    .load-more.hidden { display: none; }
 
     .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; padding-block: 66px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .about-stamp { position: relative; display: grid; place-items: center; min-height: 230px; overflow: hidden; background: var(--cyan); color: var(--ink); }
@@ -180,28 +185,59 @@
 
     <section class="wrap videos" id="videok" aria-labelledby="videos-title">
       <div class="section-head">
-        <div><p class="section-label">A csatornáról</p><h2 id="videos-title">Friss paraadag</h2></div>
-        <p class="section-note">Válassz egy videót, dőlj hátra, és reménykedj, hogy nem pont most ugrik elő valami.</p>
+        <div><p class="section-label">A csatornáról</p><h2 id="videos-title">Videók és élőadások</h2></div>
+        <p class="section-note">A csatornán található videók és közvetítések egy helyen.</p>
       </div>
-      <div class="filters" role="group" aria-label="Videók szűrése">
+      <div class="filters" role="group" aria-label="Tartalom szűrése">
         <button class="filter" type="button" aria-pressed="true" data-filter="all">Összes</button>
-        <button class="filter" type="button" aria-pressed="false" data-filter="horror">Horror</button>
-        <button class="filter" type="button" aria-pressed="false" data-filter="gameplay">Játékmenet</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="video">Videók</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="stream">Élőadások</button>
       </div>
       <div class="video-grid">
-        <a class="video-card" data-category="gameplay" href="https://www.youtube.com/watch?v=GtKjqMmXo-Y" target="_blank" rel="noreferrer" aria-label="Jegy kéregető simulator (TROLEU), megtekintés a YouTube-on">
-          <div class="video-thumb"><img src="https://i.ytimg.com/vi/GtKjqMmXo-Y/hqdefault.jpg" alt="Jegy kéregető simulator videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">24:07</span></div>
-          <div class="video-meta"><div><h3 class="video-title">Jegy kéregető simulator (TROLEU)</h3><p class="video-sub">Szimulátor • Magyar végigjátszás</p></div><span class="video-category">Játékmenet</span></div>
+        <a class="video-card" data-category="stream" data-published="2026-10-26" href="https://www.youtube.com/watch?v=fNUQm0JE0Rc" target="_blank" rel="noreferrer" aria-label="Fears to fathom maraton élőadás, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/fNUQm0JE0Rc/hqdefault.jpg" alt="Fears to fathom maraton élőadás-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Fears to fathom maraton</h3><p class="video-sub">Horror • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
         </a>
-        <a class="video-card" data-category="horror" href="https://www.youtube.com/watch?v=4R842uS6rA8" target="_blank" rel="noreferrer" aria-label="Poppy Playtime Chapter 1 végigjátszás, megtekintés a YouTube-on">
-          <div class="video-thumb"><img src="https://i.ytimg.com/vi/4R842uS6rA8/hqdefault.jpg" alt="Poppy Playtime Chapter 1 videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">10:27</span></div>
-          <div class="video-meta"><div><h3 class="video-title">Poppy Playtime Chapter 1</h3><p class="video-sub">Horror • Végigjátszás</p></div><span class="video-category">Horror</span></div>
+        <a class="video-card" data-category="video" data-published="2026-10-12" href="https://www.youtube.com/watch?v=OG0I0vJWtes" target="_blank" rel="noreferrer" aria-label="Broken script 1.rész videó, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/OG0I0vJWtes/hqdefault.jpg" alt="Broken script 1.rész videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">VIDEÓ</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Broken script 1.rész</h3><p class="video-sub">Horror • Magyar videó</p></div><span class="video-category">Videó</span></div>
         </a>
-        <a class="video-card" data-category="horror" href="https://www.youtube.com/watch?v=jf--XSzO8vI" target="_blank" rel="noreferrer" aria-label="Shift At Midnight Demo végigjátszás, megtekintés a YouTube-on">
-          <div class="video-thumb"><img src="https://i.ytimg.com/vi/jf--XSzO8vI/hqdefault.jpg" alt="Shift At Midnight Demo videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">15:45</span></div>
-          <div class="video-meta"><div><h3 class="video-title">Shift At Midnight Demo</h3><p class="video-sub">Horror • Demo végigjátszás</p></div><span class="video-category">Horror</span></div>
+        <a class="video-card" data-category="stream" data-published="2026-07-15" href="https://www.youtube.com/watch?v=r3muPN9U6lo" target="_blank" rel="noreferrer" aria-label="FNAF Security Breach 1.rész élőadás, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/r3muPN9U6lo/hqdefault.jpg" alt="FNAF Security Breach 1.rész élőadás-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">FNAF Security Breach 1.rész - HUN</h3><p class="video-sub">Horror • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
+        </a>
+        <a class="video-card" data-category="video" data-published="2026-04-25" href="https://www.youtube.com/watch?v=GtKjqMmXo-Y" target="_blank" rel="noreferrer" aria-label="Jegy kéregető simulator (TROLEU) videó, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/GtKjqMmXo-Y/hqdefault.jpg" alt="Jegy kéregető simulator (TROLEU) videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">VIDEÓ</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Jegy kéregető simulator (TROLEU)</h3><p class="video-sub">Szimulátor • Magyar videó</p></div><span class="video-category">Videó</span></div>
+        </a>
+        <a class="video-card" data-category="stream" data-published="2026-07-08" href="https://www.youtube.com/watch?v=q6TSqP1w6v8" target="_blank" rel="noreferrer" aria-label="Miside stream, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/q6TSqP1w6v8/hqdefault.jpg" alt="Miside stream-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Miside stream (remélem 1 részbe végig tudom vinni)</h3><p class="video-sub">Horror • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
+        </a>
+        <a class="video-card" data-category="video" data-published="2026-02-27" href="https://www.youtube.com/watch?v=4R842uS6rA8" target="_blank" rel="noreferrer" aria-label="Poppy Playtime Chapter 1 videó, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/4R842uS6rA8/hqdefault.jpg" alt="Poppy Playtime Chapter 1 videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">VIDEÓ</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Poppy Playtime Chapter 1 Végigjátszás</h3><p class="video-sub">Horror • Magyar végigjátszás</p></div><span class="video-category">Videó</span></div>
+        </a>
+        <a class="video-card" data-category="stream" data-published="2026-03-17" href="https://www.youtube.com/watch?v=SOs_qBWdjcY" target="_blank" rel="noreferrer" aria-label="Poppy Playtime Chapter 2 Part 1 élőadás, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/SOs_qBWdjcY/hqdefault.jpg" alt="Poppy Playtime Chapter 2 Part 1 élőadás-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Poppy playtime chapter 2 part 1</h3><p class="video-sub">Horror • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
+        </a>
+        <a class="video-card" data-category="video" data-published="2025-08-21" href="https://www.youtube.com/watch?v=jf--XSzO8vI" target="_blank" rel="noreferrer" aria-label="Shift At Midnight Demo videó, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/jf--XSzO8vI/hqdefault.jpg" alt="Shift At Midnight Demo videó-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">VIDEÓ</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Shift At Midnight Demo Végigjátszás</h3><p class="video-sub">Horror • Demo végigjátszás</p></div><span class="video-category">Videó</span></div>
+        </a>
+        <a class="video-card" data-category="stream" data-published="2025-12-27" href="https://www.youtube.com/watch?v=7y9gBw6wEaI" target="_blank" rel="noreferrer" aria-label="Krampus Is Home szülinapi stream, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/7y9gBw6wEaI/hqdefault.jpg" alt="Krampus Is Home szülinapi stream-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">Krampus Is Home (szülinapi stream)</h3><p class="video-sub">Horror • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
+        </a>
+        <a class="video-card" data-category="stream" data-published="2025-11-23" href="https://www.youtube.com/watch?v=swqAGGxJ4hU" target="_blank" rel="noreferrer" aria-label="CS2 verseny élőadás, megtekintés a YouTube-on">
+          <div class="video-thumb"><img src="https://i.ytimg.com/vi/swqAGGxJ4hU/hqdefault.jpg" alt="CS2 verseny élőadás-bélyegképe" loading="lazy"><span class="play-icon" aria-hidden="true"></span><span class="duration">ÉLŐADÁS</span></div>
+          <div class="video-meta"><div><h3 class="video-title">CS2 verseny</h3><p class="video-sub">Gaming • Közvetítés</p></div><span class="video-category">Élőadás</span></div>
         </a>
       </div>
+      <button class="load-more" type="button" aria-label="További videók és élőadások megjelenítése">
+        <span class="load-more-arrow" aria-hidden="true">↓</span>
+      </button>
     </section>
 
     <section class="wrap about" id="rolam" aria-labelledby="about-title">
@@ -231,17 +267,42 @@
   <script>
     const filterButtons = document.querySelectorAll('.filter');
     const videoCards = document.querySelectorAll('.video-card');
+    const videoGrid = document.querySelector('.video-grid');
+    const loadMoreButton = document.querySelector('.load-more');
+    const pageSize = 3;
+    let visibleCount = pageSize;
+    let selectedFilter = 'all';
+
+    [...videoCards]
+      .sort((first, second) => second.dataset.published.localeCompare(first.dataset.published))
+      .forEach((card) => videoGrid.append(card));
+
+    const updateVisibleCards = () => {
+      const matchingCards = [...videoCards].filter((card) => (
+        selectedFilter === 'all' || card.dataset.category === selectedFilter
+      ));
+
+      videoCards.forEach((card) => {
+        card.classList.toggle('hidden', !matchingCards.includes(card) || matchingCards.indexOf(card) >= visibleCount);
+      });
+      loadMoreButton.classList.toggle('hidden', matchingCards.length <= visibleCount);
+    };
 
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        const selectedFilter = button.dataset.filter;
+        selectedFilter = button.dataset.filter;
+        visibleCount = pageSize;
         filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        videoCards.forEach((card) => {
-          card.classList.toggle('hidden', selectedFilter !== 'all' && card.dataset.category !== selectedFilter);
-        });
+        updateVisibleCards();
       });
     });
 
+    loadMoreButton.addEventListener('click', () => {
+      visibleCount += pageSize;
+      updateVisibleCards();
+    });
+
+    updateVisibleCards();
     document.querySelector('#year').textContent = new Date().getFullYear();
   </script>
 </body>
